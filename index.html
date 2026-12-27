@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Seid Adem</title>
+<meta name="claude:search" content="A colorful personal portfolio for Mohammed Seid Adem, an AI trainer, software developer and QA specialist. Visitors can pick the better of two answers, flip a study flashcard and follow links to work and contact details. Bold poster style in cobalt blue and marigold with a turning feedback loop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Reem+Kufi:wght@600&family=Noto+Sans+Ethiopic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Idea: "the human in the loop". A turning RLHF loop, a pick-the-better-answer game, poster color blocks. One bright theme on purpose. */
+:root{color-scheme:light;--blue:#2a22e6;--ink:#0d0a3a;--sun:#ffb400;--paper:#fff6e6;--coral:#ff5a3c;--mint:#7df2c9;
+--disp:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--ar:"Reem Kufi","Noto Naskh Arabic",serif;--et:"Noto Sans Ethiopic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em;overflow-wrap:break-word}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,input:focus-visible+label{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;border:2px solid var(--ink);font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+h2{font-size:clamp(30px,7.5vw,60px);margin-bottom:28px}
+
+.hero{background:var(--blue);color:var(--paper);padding:20px 0 64px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;margin-bottom:28px}
+.top a{text-decoration:none;border-bottom:3px solid var(--sun)}
+.heroGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px;align-items:center}
+.who{font-weight:800;font-size:18px;color:var(--mint);margin-bottom:14px}
+h1{font-size:clamp(40px,11.5vw,84px)}
+h1 em{font-style:normal;color:var(--sun)}
+.lead{margin:20px 0 26px;font-size:19px;max-width:32em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink)}
+.loop{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.core{position:absolute;inset:21%;border-radius:50%;background:var(--sun);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--coral);animation:breathe 4s ease-in-out infinite}
+.core span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 clamp(30px,9vw,50px) var(--disp);opacity:0;animation:word 9s infinite}
+.core span:nth-child(1){opacity:1}
+.core span:nth-child(2){font-family:var(--ar);font-size:clamp(46px,14vw,76px);animation-delay:3s}
+.core span:nth-child(3){font-family:var(--et);font-size:clamp(50px,15vw,82px);animation-delay:6s}
+
+.tape{background:var(--sun);border-block:3px solid var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.04);margin:-24px 0 0;position:relative;font:800 18px var(--disp);padding:12px 0}
+.tape div{display:inline-block;animation:slide 30s linear infinite}
+.tape span{padding:0 18px}
+
+.game{padding:80px 0 40px}
+.game p.q{font-size:20px;margin-bottom:20px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.opts input{position:absolute;opacity:0}
+.opts label{display:block;height:100%;cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s}
+.opts label:hover{transform:translateY(-4px)}
+.opts label b{display:block;font:800 15px var(--disp);margin-bottom:8px;color:var(--blue)}
+#a:checked+label{background:#ffe0da}
+#b:checked+label{background:var(--mint)}
+.verdict{display:none;grid-column:1/-1;font:800 20px/1.35 var(--disp)}
+#a:checked~.va,#b:checked~.vb{display:block;animation:pop .35s}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 32px;padding-top:24px;padding-bottom:64px}
+.nums b{display:block;font:800 clamp(52px,14vw,88px)/1 var(--disp);color:var(--blue);font-variant-numeric:tabular-nums}
+.nums span{font-weight:600}
+
+.work{background:var(--ink);color:var(--paper);padding:72px 0}
+.work h2{color:var(--sun)}
+.project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:center}
+.project h3{font-size:clamp(30px,8vw,46px);margin-bottom:14px;color:var(--mint)}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.work .btn{color:var(--ink);background:var(--sun);box-shadow:4px 4px 0 var(--coral)}
+.work .btn+.btn{background:var(--paper)}
+.deck{position:relative;height:280px;max-width:380px;width:100%;margin:0 auto;perspective:900px}
+.deck:before,.deck:after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--coral);transform:rotate(6deg)}
+.deck:after{background:var(--blue);transform:rotate(-4deg)}
+.deck input{position:absolute;opacity:0}
+.flip{position:absolute;inset:0;z-index:1;cursor:pointer;transform-style:preserve-3d;transition:transform .6s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.face strong{font:800 21px/1.35 var(--disp)}
+.face small{font-weight:800;color:var(--blue);font-size:14px}
+.back{background:var(--mint);transform:rotateY(180deg)}
+.deck input:checked+.flip{transform:rotateY(180deg)}
+.deck input:focus-visible+.flip{outline:3px solid var(--sun);outline-offset:6px}
+
+.skills{background:var(--coral);padding:72px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 28px;border-top:3px solid var(--ink);padding:20px 0}
+.row h3{font-size:clamp(23px,6vw,32px)}
+.row p{font-weight:600}
+
+.path{padding:72px 0}
+.job{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 32px;padding:22px 0;border-top:2px solid var(--ink)}
+.job time{font:800 22px var(--disp);color:var(--blue)}
+.job h3{font-size:20px;letter-spacing:0}
+.job div{grid-column:span 1}
+.sub{font-size:24px;margin:52px 0 12px}
+
+.learn{background:var(--sun);padding:72px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.card h3{font-size:21px;margin-bottom:10px}
+.chip{display:inline-block;background:var(--blue);color:var(--paper);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;margin-bottom:12px}
+ul{padding-left:20px;margin:28px 0 14px;font-weight:600}
+
+.end{background:var(--blue);color:var(--paper);padding:80px 0 56px}
+.end h2{font-size:clamp(36px,10vw,88px)}
+.end h2 em{font-style:normal;color:var(--sun)}
+.end .btn{background:var(--sun);color:var(--ink)}
+.end .btn+.btn{background:var(--paper)}
+.contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-weight:800;overflow-wrap:anywhere}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes breathe{50%{transform:scale(1.05)}}
+@keyframes word{0%{opacity:0;transform:translateY(16px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes pop{from{transform:scale(.92)}}
+@keyframes lift{from{transform:translateY(40px) rotate(1deg)}to{transform:none}}
+@supports (animation-timeline:view()){.card,.row,.job{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<div class="top"><span>Mohammed Seid Adem</span><a href="#contact">Hire me</a></div>
+<div class="heroGrid">
+<div>
+<p class="who">AI trainer, software developer, QA specialist</p>
+<h1>The <em>human</em> in the loop.</h1>
+<p class="lead">AI learns from people. I'm one of those people: I teach models with feedback, test what they make, and build the software around them. In Arabic, English and code.</p>
+<div class="cta">
+<a class="btn" style="background:var(--sun)" href="#work">See my work</a>
+<a class="btn" style="background:var(--paper)" href="#contact">Get in touch</a>
+</div>
+</div>
+<div class="loop">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<path id="ring" fill="none" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1 -340 0"/>
+<circle cx="200" cy="200" r="194" fill="none" stroke="#7df2c9" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+<circle cx="200" cy="200" r="142" fill="none" stroke="#fff6e6" stroke-opacity=".35" stroke-width="2"/>
+<text fill="#fff6e6" style="font:800 19px Unbounded,Arial Black,sans-serif"><textPath href="#ring" textLength="1060" lengthAdjust="spacing">PROMPT → ANSWER → HUMAN FEEDBACK → BETTER MODEL →</textPath></text>
+</svg>
+<div class="core"><span>human</span><span lang="ar" dir="rtl" aria-hidden="true">إنسان</span><span lang="am" aria-hidden="true">ሰው</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="tape" aria-hidden="true"><div><span>RLHF</span><span>★</span><span>Fine-tuning</span><span>★</span><span>Code evaluation</span><span>★</span><span>React</span><span>★</span><span>Python</span><span>★</span><span>QA</span><span>★</span><span>UX design</span><span>★</span><span lang="ar">عربي</span><span>★</span><span lang="am">አማርኛ</span><span>★</span><span>RLHF</span><span>★</span><span>Fine-tuning</span><span>★</span><span>Code evaluation</span><span>★</span><span>React</span><span>★</span><span>Python</span><span>★</span><span>QA</span><span>★</span><span>UX design</span><span>★</span><span lang="ar">عربي</span><span>★</span><span lang="am">አማርኛ</span><span>★</span></div></div>
+
+<section class="game">
+<div class="wrap">
+<h2>Your turn to rate</h2>
+<p class="q">This is what my AI work feels like. Which answer to "Who is Mohammed?" is better?</p>
+<div class="opts">
+<input type="radio" name="pick" id="a"><label for="a"><b>Answer A</b>Mohammed is a person who does computer things.</label>
+<input type="radio" name="pick" id="b"><label for="b"><b>Answer B</b>An AI trainer and developer who has rated code, shipped a learning app and taught Python to more than 200 students.</label>
+<p class="verdict va">Too vague. A good rater asks for facts. Try B.</p>
+<p class="verdict vb">Good call. Specific and useful. You'd make a fine rater.</p>
+</div>
+</div>
+</section>
+
+<div class="wrap nums">
+<div><b>2018</b><span>building software since then</span></div>
+<div><b>200+</b><span>high school students in my Python workshops</span></div>
+<div><b>3</b><span>working languages: Arabic, Amharic, English</span></div>
+</div>
+
+<section class="work" id="work">
+<div class="wrap">
+<h2>Featured project</h2>
+<div class="project">
+<div>
+<h3>MasteryMint</h3>
+<p>An AI-powered learning assistant I built and deployed end to end. It reads your documents, summarizes them, makes flashcards and quizzes, and brings each one back with spaced repetition. A Knowledge Tracker shows how you're doing.</p>
+<div class="links"><a class="btn" href="https://masterymint.me">Visit masterymint.me</a><a class="btn" href="https://github.com/HamudS/MasteryMint">View the code</a></div>
+</div>
+<div class="deck">
+<input type="checkbox" id="card">
+<label class="flip" for="card">
+<span class="face"><small>Sample flashcard</small><strong>What is spaced repetition?</strong><small>Tap to flip ↻</small></span>
+<span class="face back"><small>Answer</small><strong>Reviewing something at growing intervals, so it stays in memory.</strong><small>Tap to flip back ↻</small></span>
+</label>
+</div>
+</div>
+</div>
+</section>
+
+<section class="skills">
+<div class="wrap">
+<h2>What I can do for you</h2>
+<div class="row"><h3>Train AI</h3><p>RLHF, model fine-tuning, evaluation of AI-written code, rubric design, and Arabic and English annotation.</p></div>
+<div class="row"><h3>Build software</h3><p>Full-stack web apps with Python, C++, JavaScript, React, Node.js, SQL and Supabase.</p></div>
+<div class="row"><h3>Break it before users do</h3><p>Manual, functional, regression and usability testing, plus QA automation.</p></div>
+<div class="row"><h3>Design it</h3><p>User research, prototyping, A/B testing and interface design in Figma and Adobe XD.</p></div>
+<div class="row"><h3>Say it in your language</h3><p>Translation, proofreading, transcription and voice-over.</p></div>
+</div>
+</section>
+
+<section class="path">
+<div class="wrap">
+<h2>Where I've done it</h2>
+<div class="job"><time>2021 to now</time><div><h3>AI Trainer, Freelance</h3><p>Structured datasets, RLHF and fine-tuning projects, code evaluation and bilingual annotation.</p></div></div>
+<div class="job"><time>2018 to now</time><div><h3>Software Developer, Self-employed</h3><p>Custom full-stack web applications, and QA consulting that reduced post-release bug reports by 25%.</p></div></div>
+<div class="job"><time>2020 to now</time><div><h3>QA and Usability Tester</h3><p>uTest, Testlio, UserCrowd and TesterWork. Detailed bug reports that cut resolution times by 20%.</p></div></div>
+<div class="job"><time>2021 to 2022</time><div><h3>Product Designer, TopTech IT Solution PLC</h3><p>End-to-end product design, and navigation improvements that drove 30% higher user retention.</p></div></div>
+<div class="job"><time>2018</time><div><h3>Translator and Proofreader</h3><p>Translated, Appen and GetBlend. English, Arabic and Amharic.</p></div></div>
+<h3 class="sub">Teaching and mentoring</h3>
+<div class="job"><time>2019 to 2020</time><div><h3>Student Mentor, Andela</h3><p>Mentored competitive programmers.</p></div></div>
+<div class="job"><time>Oct 2019</time><div><h3>IT Trainer, Africa Code Week</h3><p>Python workshops for more than 200 high school students.</p></div></div>
+<div class="job"><time>Summer 2019</time><div><h3>Teaching Assistant, AddisCoder</h3><p>Coached students in competitive programming to top regional rankings.</p></div></div>
+</div>
+</section>
+
+<section class="learn">
+<div class="wrap">
+<h2>Still learning</h2>
+<div class="cards">
+<div class="card"><span class="chip">In progress</span><h3>MA in Educational Psychology</h3><p>IUM, Madinah</p></div>
+<div class="card"><span class="chip">2020</span><h3>B.Sc. in Computer Science and Engineering</h3><p>ASTU, Adama</p></div>
+</div>
+<ul>
+<li>Meta Front-End Developer Certificate, Coursera (2024)</li>
+<li>Microsoft Certified: Azure Fundamentals (2020)</li>
+<li>Create a Front-End App with React, Codecademy (2020)</li>
+</ul>
+<p><strong>Languages:</strong> Arabic (native), Amharic (native), English (proficient)</p>
+</div>
+</section>
+
+<footer class="end" id="contact">
+<div class="wrap">
+<h2>Need a <em>human</em> for your loop?</h2>
+<p class="lead">I'm open to AI training, data and software work. Based in Madinah, Saudi Arabia.</p>
+<div class="cta">
+<a class="btn" href="mailto:hamudsadem@gmail.com">Email me</a>
+<a class="btn" href="https://linkedin.com/in/hamudseid">Connect on LinkedIn</a>
+</div>
+<div class="contact"><span>hamudsadem@gmail.com</span><a href="https://github.com/HamudS">github.com/HamudS</a></div>
+</div>
+</footer>
+</body>
+</html>
