@@ -1,1 +1,0 @@
-import{n as r}from"./index-DeHqMErg.js";const d={read:"Read",map:"Map",cards:"Cards",quiz:"Quiz"},S={read:25,map:50,cards:75,quiz:100},e=a=>r.find(s=>a.progress<S[s])??null;export{d as S,S as a,e as n};
