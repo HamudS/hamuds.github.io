@@ -1,1 +1,0 @@
-import{r as e}from"./react-vendor-DZz236KO.js";import{q as t}from"./quizzes-3lupaNtU.js";const a=()=>{const[a,s]=e.useState([]),[r,u]=e.useState(!0),c=e.useCallback(async()=>{s(await t.getQuizzes()),u(!1)},[]);e.useEffect(()=>{c()},[c]);return{quizzes:a,loading:r,refetch:c,createQuiz:async(e,a)=>{const s=await t.createQuiz(e,a);return await c(),s}}};export{a as u};

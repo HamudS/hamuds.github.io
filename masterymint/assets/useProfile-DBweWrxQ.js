@@ -1,0 +1,1 @@
+import{r as a}from"./react-CNgIIX2D.js";import{H as o,J as n}from"./index-DeHqMErg.js";const r="mm_profile",p=()=>{const[s,t]=a.useState(()=>o(r,{name:""}).name),m=a.useCallback(e=>{n(r,{name:e.trim()}),t(e.trim())},[]);return{name:s,saveName:m}};export{p as u};
