@@ -64,6 +64,12 @@ h1 em{font-style:normal;color:var(--sun)}
 .work h2{color:var(--sun)}
 .project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:center}
 .project h3{font-size:clamp(30px,8vw,46px);margin-bottom:14px;color:var(--mint)}
+.project+.project{margin-top:80px}
+.agree{width:100%;max-width:380px;margin:0 auto;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:24px;box-shadow:10px 10px 0 var(--coral)}
+.agree small{display:block;font-weight:800;color:var(--blue);font-size:14px}
+.agree strong{display:block;font:800 58px/1.15 var(--disp)}
+.agree svg{display:block;width:100%;height:auto;margin:12px 0}
+.agree p{font-weight:600;font-size:15px;line-height:1.45}
 .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
 .work .btn{color:var(--ink);background:var(--sun);box-shadow:4px 4px 0 var(--coral)}
 .work .btn+.btn{background:var(--paper)}
@@ -166,7 +172,7 @@ ul{padding-left:20px;margin:28px 0 14px;font-weight:600}
 
 <section class="work" id="work">
 <div class="wrap">
-<h2>Featured project</h2>
+<h2>Featured projects</h2>
 <div class="project">
 <div>
 <h3>MasteryMint</h3>
@@ -179,6 +185,19 @@ ul{padding-left:20px;margin:28px 0 14px;font-weight:600}
 <span class="face"><small>Sample flashcard</small><strong>What is spaced repetition?</strong><small>Tap to flip ↻</small></span>
 <span class="face back"><small>Answer</small><strong>Reviewing something at growing intervals, so it stays in memory.</strong><small>Tap to flip back ↻</small></span>
 </label>
+</div>
+</div>
+<div class="project">
+<div>
+<h3>Raterly</h3>
+<p>A web app I built for teams that label AI training data. Add a CSV of labels and it scores how well people agree, then shows which items and annotators need a second look. Files stay in your browser and are never uploaded.</p>
+<div class="links"><a class="btn" href="https://raterly-labels.vercel.app">Try Raterly</a></div>
+</div>
+<div class="agree">
+<small>Sample agreement score</small>
+<strong>0.58</strong>
+<svg viewBox="0 0 321.5 90" aria-hidden="true"><rect x="0" y="75" width="11" height="15" rx="2" fill="#ff5a3c"/><rect x="13.5" y="75" width="11" height="15" rx="2" fill="#ff5a3c"/><rect x="27" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="40.5" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="54" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="67.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="81" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="94.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="108" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="121.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="135" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="148.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="162" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="175.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="189" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="202.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="216" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="229.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="243" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="256.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="270" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="283.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="297" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="310.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/></svg>
+<p>Each bar is one item. The 11 orange ones need review.</p>
 </div>
 </div>
 </div>
