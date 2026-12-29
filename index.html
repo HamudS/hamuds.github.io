@@ -68,6 +68,7 @@ h1 em{font-style:normal;color:var(--sun)}
 .agree{width:100%;max-width:380px;margin:0 auto;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:24px;box-shadow:10px 10px 0 var(--coral)}
 .agree small{display:block;font-weight:800;color:var(--blue);font-size:14px}
 .agree strong{display:block;font:800 58px/1.15 var(--disp)}
+.agree mark{background:var(--sun);color:inherit;border-radius:6px;padding:0 6px}
 .agree svg{display:block;width:100%;height:auto;margin:12px 0}
 .agree p{font-weight:600;font-size:15px;line-height:1.45}
 .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
@@ -198,6 +199,19 @@ ul{padding-left:20px;margin:28px 0 14px;font-weight:600}
 <strong>0.58</strong>
 <svg viewBox="0 0 321.5 90" aria-hidden="true"><rect x="0" y="75" width="11" height="15" rx="2" fill="#ff5a3c"/><rect x="13.5" y="75" width="11" height="15" rx="2" fill="#ff5a3c"/><rect x="27" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="40.5" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="54" y="60" width="11" height="30" rx="2" fill="#ff5a3c"/><rect x="67.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="81" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="94.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="108" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="121.5" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="135" y="45" width="11" height="45" rx="2" fill="#ff5a3c"/><rect x="148.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="162" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="175.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="189" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="202.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="216" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="229.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="243" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="256.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="270" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="283.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="297" y="0" width="11" height="90" rx="2" fill="#2a22e6"/><rect x="310.5" y="0" width="11" height="90" rx="2" fill="#2a22e6"/></svg>
 <p>Each bar is one item. The 11 orange ones need review.</p>
+</div>
+</div>
+<div class="project">
+<div>
+<h3>transcheck</h3>
+<p>A Python tool that finds mistakes in Arabic, Amharic and English translations: changed numbers, broken placeholders, missing text and wrong punctuation. It reads Arabic and Ethiopic numerals, so it knows that 3, ٣ and <span lang="am">፫</span> are the same.</p>
+<div class="links"><a class="btn" href="https://github.com/HamudS/transcheck">View the code</a></div>
+</div>
+<div class="agree">
+<small>Sample finding</small>
+<p style="margin-top:12px;font-size:19px">Pay <mark>250</mark> riyals by Sunday.</p>
+<p lang="ar" dir="rtl" style="margin:12px 0;font-size:21px">ادفع <mark>٢٠٥</mark> ريالات قبل يوم الأحد.</p>
+<p>The price changed from 250 to 205 in translation.</p>
 </div>
 </div>
 </div>
