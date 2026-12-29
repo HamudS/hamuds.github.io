@@ -1,0 +1,1 @@
+import{r as e}from"./react-vendor-DZz236KO.js";import{r as a,w as r}from"./index-BGUC6MLv.js";const m="mm_profile",s=()=>{const[s,t]=e.useState(()=>a(m,{name:""}).name);return{name:s,saveName:e.useCallback(e=>{r(m,{name:e.trim()}),t(e.trim())},[])}};export{s as u};
